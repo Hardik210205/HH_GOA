@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, RotateCw, Move } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, RotateCw, Move, Sparkles } from 'lucide-react';
 import { ImageCropState, BuilderDetails } from '../types';
 import { drawBuilderIDCard } from '../utils/canvasRenderer';
 import { loadImage } from '../utils/heicHelper';
@@ -168,9 +168,9 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
     <div className="canvas-viewport-card">
       <div className="viewport-header">
         <div className="flex items-center gap-2">
-          <Move className="w-4 h-4 text-[#EC1868]" />
-          <span className="font-bold text-xs text-[#0F3D2E]">
-            PREVIEW & REPOSITION (DRAG / SCROLL TO ZOOM)
+          <Sparkles className="w-4 h-4 text-[#EC1868]" />
+          <span className="font-bold text-xs text-[#0F3D2E] tracking-wide">
+            LIVE BUILDER PASS PREVIEW
           </span>
         </div>
         <button
@@ -197,30 +197,30 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
       >
         <canvas
           ref={canvasRef}
-          className="canvas-preview aspect-[1200/630] max-w-[620px]"
+          className="canvas-preview aspect-[1200/630] w-full"
         />
 
         {/* Interactive Drag/Zoom Hint Overlay */}
         <div className="drag-hint-badge">
           <Move className="w-3.5 h-3.5 text-[#F4C21A]" />
-          <span>Drag photo to adjust fit</span>
+          <span>Drag photo to position</span>
         </div>
       </div>
 
-      {/* Modern Control Bar: Zoom Slider + Quick Rotation Buttons */}
-      <div className="viewport-controls flex-wrap gap-3">
-        {/* Zoom Controls */}
-        <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+      {/* Modern Responsive Control Bar */}
+      <div className="viewport-controls">
+        {/* Zoom Controls Row */}
+        <div className="flex items-center gap-2 w-full sm:w-auto flex-1">
           <button
             type="button"
             onClick={zoomOutStep}
-            className="ctrl-step-btn"
+            className="ctrl-step-btn shrink-0"
             title="Zoom Out"
           >
             <ZoomOut className="w-3.5 h-3.5 text-[#0F3D2E]" />
           </button>
 
-          <span className="text-xs font-bold text-[#0F3D2E] min-w-[70px] text-center">
+          <span className="text-xs font-bold text-[#0F3D2E] min-w-[64px] text-center shrink-0">
             Zoom: {Math.round(cropState.scale * 100)}%
           </span>
 
@@ -233,25 +233,26 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
             onChange={(e) =>
               setCropState((prev) => ({ ...prev, scale: parseFloat(e.target.value) }))
             }
-            className="zoom-range-slider flex-1"
+            className="zoom-range-slider flex-1 min-w-[80px]"
           />
 
           <button
             type="button"
             onClick={zoomInStep}
-            className="ctrl-step-btn"
+            className="ctrl-step-btn shrink-0"
             title="Zoom In"
           >
             <ZoomIn className="w-3.5 h-3.5 text-[#0F3D2E]" />
           </button>
         </div>
 
-        {/* 1-Click Quick Rotation Buttons */}
-        <div className="flex items-center gap-2 border-l border-[#0F3D2E]/15 pl-3">
+        {/* 1-Click Quick Rotation Buttons Row */}
+        <div className="flex items-center justify-center gap-2.5 border-t sm:border-t-0 sm:border-l border-[#0F3D2E]/15 pt-2.5 sm:pt-0 sm:pl-3 w-full sm:w-auto shrink-0">
+          <span className="text-[11px] font-bold text-[#0F3D2E]/70 sm:hidden">Rotate:</span>
           <button
             type="button"
             onClick={rotateLeft}
-            className="rotate-action-btn"
+            className="rotate-action-btn flex-1 sm:flex-initial justify-center"
             title="Rotate Left 90°"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[#EC1868]" />
@@ -261,7 +262,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
           <button
             type="button"
             onClick={rotateRight}
-            className="rotate-action-btn"
+            className="rotate-action-btn flex-1 sm:flex-initial justify-center"
             title="Rotate Right 90°"
           >
             <RotateCw className="w-3.5 h-3.5 text-[#EC1868]" />
