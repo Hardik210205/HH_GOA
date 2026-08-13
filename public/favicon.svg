@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#F4C21A" stroke="#0F3D2E" stroke-width="4"/>
+  <!-- Palm tree trunk -->
+  <path d="M46 80 C52 60, 48 40, 50 30" stroke="#0F3D2E" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Leaves -->
+  <path d="M50 30 C30 15, 15 30, 10 40" stroke="#0F3D2E" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M50 30 C70 15, 85 30, 90 40" stroke="#0F3D2E" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M50 30 C25 25, 20 45, 15 55" stroke="#0F3D2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M50 30 C75 25, 80 45, 85 55" stroke="#0F3D2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Coconut -->
+  <circle cx="45" cy="34" r="4" fill="#EC1868"/>
+  <circle cx="55" cy="34" r="4" fill="#EC1868"/>
+</svg>

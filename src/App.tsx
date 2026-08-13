@@ -120,7 +120,7 @@ export const App: React.FC = () => {
       <footer className="footer-container">
         <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#0F3D2E]/80">
           <Palmtree className="w-4 h-4 text-[#F4C21A]" />
-          <span>HH GOA 2026 OFFICIAL BUILDER PASS GENERATOR</span>
+          <span>HH GOA 2026</span>
           <span>•</span>
           <span className="text-[#EC1868]">#FrameInGoa</span>
         </div>
