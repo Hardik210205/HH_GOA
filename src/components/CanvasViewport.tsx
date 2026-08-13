@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, RotateCw, Move, Sparkles } from 'lucide-react';
+import { Minus, Plus, RotateCcw, RotateCw, Move, Sparkles } from 'lucide-react';
 import { ImageCropState, BuilderDetails } from '../types';
 import { drawBuilderIDCard } from '../utils/canvasRenderer';
 import { loadImage } from '../utils/heicHelper';
@@ -207,21 +207,21 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
         </div>
       </div>
 
-      {/* Modern Responsive Control Bar */}
+      {/* Overflow-Proof Responsive Control Bar */}
       <div className="viewport-controls">
         {/* Zoom Controls Row */}
-        <div className="flex items-center gap-2 w-full sm:w-auto flex-1">
+        <div className="flex items-center gap-1.5 min-w-0 flex-1">
           <button
             type="button"
             onClick={zoomOutStep}
             className="ctrl-step-btn shrink-0"
-            title="Zoom Out"
+            title="Zoom Out (-10%)"
           >
-            <ZoomOut className="w-3.5 h-3.5 text-[#0F3D2E]" />
+            <Minus className="w-3.5 h-3.5 text-[#0F3D2E]" />
           </button>
 
-          <span className="text-xs font-bold text-[#0F3D2E] min-w-[64px] text-center shrink-0">
-            Zoom: {Math.round(cropState.scale * 100)}%
+          <span className="text-[11px] font-bold text-[#0F3D2E] min-w-[42px] text-center shrink-0">
+            {Math.round(cropState.scale * 100)}%
           </span>
 
           <input
@@ -233,39 +233,39 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
             onChange={(e) =>
               setCropState((prev) => ({ ...prev, scale: parseFloat(e.target.value) }))
             }
-            className="zoom-range-slider flex-1 min-w-[80px]"
+            className="zoom-range-slider flex-1 min-w-[40px] max-w-[120px]"
           />
 
           <button
             type="button"
             onClick={zoomInStep}
             className="ctrl-step-btn shrink-0"
-            title="Zoom In"
+            title="Zoom In (+10%)"
           >
-            <ZoomIn className="w-3.5 h-3.5 text-[#0F3D2E]" />
+            <Plus className="w-3.5 h-3.5 text-[#0F3D2E]" />
           </button>
         </div>
 
         {/* 1-Click Quick Rotation Buttons Row */}
-        <div className="flex items-center justify-center gap-2.5 border-t sm:border-t-0 sm:border-l border-[#0F3D2E]/15 pt-2.5 sm:pt-0 sm:pl-3 w-full sm:w-auto shrink-0">
-          <span className="text-[11px] font-bold text-[#0F3D2E]/70 sm:hidden">Rotate:</span>
+        <div className="flex items-center justify-end gap-1.5 border-t sm:border-t-0 sm:border-l border-[#0F3D2E]/15 pt-2 sm:pt-0 sm:pl-2.5 shrink-0">
+          <span className="text-[11px] font-bold text-[#0F3D2E]/70 hidden md:inline">Rotate:</span>
           <button
             type="button"
             onClick={rotateLeft}
-            className="rotate-action-btn flex-1 sm:flex-initial justify-center"
+            className="rotate-action-btn"
             title="Rotate Left 90°"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#EC1868]" />
+            <RotateCcw className="w-3 h-3 text-[#EC1868]" />
             <span>-90°</span>
           </button>
 
           <button
             type="button"
             onClick={rotateRight}
-            className="rotate-action-btn flex-1 sm:flex-initial justify-center"
+            className="rotate-action-btn"
             title="Rotate Right 90°"
           >
-            <RotateCw className="w-3.5 h-3.5 text-[#EC1868]" />
+            <RotateCw className="w-3 h-3 text-[#EC1868]" />
             <span>+90°</span>
           </button>
         </div>

@@ -530,13 +530,15 @@ body::before {
 .viewport-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   background: var(--color-cream);
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: 14px;
   border: 1.5px solid rgba(15, 61, 46, 0.15);
   box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 @media (min-width: 640px) {
@@ -544,44 +546,47 @@ body::before {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
 }
 
 .zoom-range-slider {
   accent-color: #EC1868;
   cursor: pointer;
+  height: 4px;
 }
 
 .ctrl-step-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
-  background: white;
-  border: 1.5px solid rgba(15, 61, 46, 0.2);
+  background: #FFFFFF;
+  border: 1.5px solid #0F3D2E;
+  box-shadow: 1.5px 1.5px 0px #0F3D2E;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .ctrl-step-btn:hover {
   background: #F4C21A;
-  border-color: #0F3D2E;
+  transform: translateY(-1px);
 }
 
 .rotate-action-btn {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 10px;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
   background: rgba(236, 24, 104, 0.08);
   border: 1.5px solid #EC1868;
   color: #EC1868;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;
