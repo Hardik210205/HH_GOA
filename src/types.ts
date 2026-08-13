@@ -1,3 +1,5 @@
+export type RenderMode = 'pfp' | 'id-card';
+
 export type CanvasTheme = 'emerald' | 'sunset' | 'ocean';
 
 export interface ImageCropState {
