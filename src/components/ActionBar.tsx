@@ -66,24 +66,14 @@ export const ActionBar: React.FC<ActionBarProps> = ({ builderDetails, getCanvas,
       return;
     }
 
-    // Build Dynamic Shareable Card Link with URL Query Parameters
-    const currentOrigin = window.location.origin + window.location.pathname;
-    const searchParams = new URLSearchParams();
-    if (builderDetails.name) searchParams.set('name', builderDetails.name);
-    if (builderDetails.stack) searchParams.set('stack', builderDetails.stack);
-    if (builderDetails.builderTitle) searchParams.set('title', builderDetails.builderTitle);
-    if (builderDetails.theme) searchParams.set('theme', builderDetails.theme);
-    if (builderDetails.cardId) searchParams.set('id', builderDetails.cardId);
+    // Clean site URL without long cluttered query strings
+    const cleanSiteUrl = window.location.origin + window.location.pathname;
 
-    const shareableUrl = searchParams.toString() ? `${currentOrigin}?${searchParams.toString()}` : currentOrigin;
+    // High-impact, clean tweet text
+    const titleText = builderDetails.builderTitle.trim() || 'Official Builder';
+    const captionText = `🚀 Wheels up for Hacker House Goa 2026! 🌴\n\nJust secured my Builder Pass as a ${titleText}! Get yours here: 👇\n${cleanSiteUrl}\n\n#FrameInGoa @HHGoa2026`;
 
-    // Rich Dynamic Tweet Copy tailored to the user's custom details
-    const stackInfo = builderDetails.stack.trim() ? ` (${builderDetails.stack.trim()})` : '';
-    const titleInfo = builderDetails.builderTitle.trim() ? `\nClass: ${builderDetails.builderTitle.trim()} ⚡` : '';
-
-    const captionText = `🚀 Wheels up for Hacker House Goa 2026! 🌴\n\nJust secured my official Builder Pass${stackInfo}!${titleInfo}\n\nWho else is joining the flight? Get yours here: 👇\n\n#FrameInGoa @HHGoa2026`;
-
-    const twitterIntentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(captionText)}&url=${encodeURIComponent(shareableUrl)}`;
+    const twitterIntentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(captionText)}`;
 
     // 1. INSTANT 0-MS WINDOW OPEN
     window.open(twitterIntentUrl, '_blank');
@@ -109,12 +99,12 @@ export const ActionBar: React.FC<ActionBarProps> = ({ builderDetails, getCanvas,
           await navigator.clipboard.write([
             new ClipboardItem({ 'image/png': blob })
           ]);
-          onShowToast('Pass downloaded & copied to clipboard! Optional: press Ctrl+V to attach raw image 📸', 'success');
+          onShowToast('Pass downloaded & image copied to clipboard! Press Ctrl+V to attach raw image 📸', 'success');
         } else {
-          onShowToast('Pass downloaded & X opened! Ready to post 🚀', 'info');
+          onShowToast('Pass downloaded & X opened! Press Ctrl+V to attach image 📸', 'info');
         }
       } catch (e) {
-        onShowToast('Pass downloaded & X opened! Ready to post 🚀', 'info');
+        onShowToast('Pass downloaded & X opened! Press Ctrl+V to attach image 📸', 'info');
       }
 
       triggerConfetti();
